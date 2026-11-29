@@ -1,27 +1,102 @@
-# Virtual environment
+# ==========================================
+# Python virtual environments
+# ==========================================
 venv/
 .venv/
+env/
+ENV/
 
-# Environment variable and secrets
+# ==========================================
+# Environment variables and secrets
+# ==========================================
 .env
 .env.*
+!.env.example
+!.env.template
 
-# Python cache
+# ==========================================
+# Python cache and compiled files
+# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
+.Python
 
-#Logs
+# ==========================================
+# Testing and coverage
+# ==========================================
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# ==========================================
+# Python tools and type checkers
+# ==========================================
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.dmypy.json
+.dmypy.json
+
+# ==========================================
+# Logs
+# ==========================================
 logs/
 *.log
 
-# local data
+# ==========================================
+# Local datasets and generated ETL output
+# ==========================================
 data/
+include/github_etl/runs/
 
-#IDE files
+# ==========================================
+# Astro and Airflow generated files
+# ==========================================
+.astro/
+airflow.db
+airflow.db-shm
+airflow.db-wal
+airflow.cfg
+webserver_config.py
+
+# ==========================================
+# Build and distribution files
+# ==========================================
+build/
+dist/
+site/
+*.egg
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# ==========================================
+# IDE files
+# ==========================================
 .vscode/
 .idea/
 
-#OS Files
+# ==========================================
+# Operating system files
+# ==========================================
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Temporary files
+# ==========================================
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# Uncomment this if airflow_settings.yaml contains credentials:
+# airflow_settings.yaml

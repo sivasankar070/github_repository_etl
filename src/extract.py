@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 load_dotenv(BASE_DIR / ".env")
 
 
-def extract_repositories(owner, account_type="user"):
+def extract_repositories(owner, account_type, output_file=None):
     logger.info(
         "Extraction started | owner=%s | account_type=%s",
         owner,
@@ -35,7 +35,14 @@ def extract_repositories(owner, account_type="user"):
 
         # 2. Prepare output directory
         stage = "preparing output directory"
-        RAW_FILE.parent.mkdir(parents=True, exist_ok=True)
+        # Use the custom output path when supplied by Airflow.
+        # Otherwise, use the default raw data path for manual execution.
+
+        output_path = (
+            Path(output_file)
+            if output_file is not None
+            else RAW_FILE
+        )
 
         repos = []
         page = 1
@@ -92,9 +99,23 @@ def extract_repositories(owner, account_type="user"):
 
             page += 1
 
+        stage = "validating extraction result"
+
+        if not repos:
+            raise ValueError(
+                f"No repositories found for GitHub account '{owner}'. "
+                "Verify the account name and check whether it has accessible repositories."
+        )
+
         # 5. Save raw API response
         stage = "writing raw JSON"
-        with RAW_FILE.open("w", encoding="utf-8") as file:
+
+        output_path.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        with output_path.open("w", encoding="utf-8") as file:
             json.dump(
                 repos,
                 file,
